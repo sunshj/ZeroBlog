@@ -21,7 +21,7 @@
     "@nuxt/icon": "2.5.1",
     "@nuxt/image": "2.1.0",
     "@nuxtjs/color-mode": "4.0.1",
-    "@sunshj/mdc": "0.3.7",
+    "@sunshj/mdc": "0.3.9",
     "@takumi-rs/core": "2.16.3",
     "@unocss/nuxt": "66.11.0",
     "@vueuse/core": "15.0.0",
@@ -68,8 +68,10 @@
     "pre-commit": "npx lint-staged"
   },
   "lint-staged": {
+    "*.{vue,js,ts}": [
+      "oxlint --fix"
+    ],
     "*.{vue,js,ts,json,md,yaml}": [
-      "oxlint --fix",
       "oxfmt"
     ]
   },
