@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { z } from 'zod'
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
@@ -45,18 +47,18 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    siteUrl: '',
-    siteName: '',
-    githubRepo: '',
+    siteUrl: z.string(),
+    siteName: z.string(),
+    githubRepo: z.string(),
 
     public: {
-      giscusRepo: '',
-      giscusRepoId: '',
-      giscusCategory: '',
-      giscusCategoryId: '',
+      giscusRepo: z.string(),
+      giscusRepoId: z.string(),
+      giscusCategory: z.string(),
+      giscusCategoryId: z.string(),
 
-      imageBedRepo: '',
-      imageBedFolder: ''
+      imageBedRepo: z.string(),
+      imageBedFolder: z.string()
     }
   },
 

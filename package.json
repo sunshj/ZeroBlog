@@ -31,7 +31,7 @@
     "feed": "4.2.2",
     "fuse.js": "7.0.0",
     "monaco-editor": "0.56.0",
-    "nuxt": "4.6.2",
+    "nuxt": "4.7.1",
     "nuxt-auth-utils": "0.5.32",
     "nuxt-content-twoslash": "0.4.0",
     "nuxt-monaco-editor": "1.5.0",
@@ -43,8 +43,8 @@
     "sitemap": "8.0.1",
     "splitpanes": "4.1.2",
     "undio": "0.2.0",
-    "vue": "3.5.44",
-    "vue-router": "5.4.0",
+    "vue": "3.5.48",
+    "vue-router": "5.7.7",
     "vue-use-fixed-header": "2.0.3",
     "yaml": "2.9.1",
     "zod": "4.6.7"
@@ -53,6 +53,7 @@
     "@iconify-json/fa6-brands": "1.2.5",
     "@iconify-json/fa6-solid": "1.2.3",
     "@iconify-json/logos": "1.2.4",
+    "@nuxt/devtools": "3.4.4",
     "@types/picomatch": "4.0.3",
     "eslint-plugin-regexp": "2.10.0",
     "lint-staged": "15",
@@ -78,5 +79,10 @@
   "engines": {
     "node": ">=22.22.3"
   },
-  "packageManager": "pnpm@9.15.1"
+  "packageManager": "pnpm@9.15.1",
+  "pnpm": {
+    "neverBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  }
 }
