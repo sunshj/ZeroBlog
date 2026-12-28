@@ -9,6 +9,7 @@
 
 <script lang="ts" setup>
 import type { Component } from 'vue'
+import { previewDataSourcesKey } from '~/composables/preview-data'
 
 const modules = import.meta.glob<{ default: Component }>('./*.vue', { eager: true })
 
@@ -26,6 +27,8 @@ const props = withDefaults(
   { cols: 2 }
 )
 
+const previewDataSources = inject(previewDataSourcesKey, null)
+
 const { data } = await useAsyncData(`content-data-${props.dataSource}`, () =>
   queryCollection('data').where('stem', '=', `data/${props.dataSource}`).first()
 )
@@ -36,6 +39,16 @@ const { data } = await useAsyncData(`content-data-${props.dataSource}`, () =>
  * 取值顺序：dataKey → 同名 key → body → 整个 meta。
  */
 const items = computed<object[]>(() => {
+  if (previewDataSources) {
+    const live = previewDataSources.value[props.dataSource]
+
+    if (!live) return []
+
+    const value = props.dataKey ? live[props.dataKey] : (live[props.dataSource] ?? live.body ?? live)
+
+    return toItems(value)
+  }
+
   const item = data.value as Record<string, unknown> | null
 
   if (!item) return []
@@ -44,10 +57,16 @@ const items = computed<object[]>(() => {
   const source = Object.keys(meta).length > 0 ? meta : item
   const value = props.dataKey ? source[props.dataKey] : (source[props.dataSource] ?? source.body ?? source)
 
-  if (Array.isArray(value)) return value
-
-  return value === undefined || value === null ? [] : [value]
+  return toItems(value)
 })
+
+function toItems(value: unknown): object[] {
+  if (Array.isArray(value)) return value
+  if (value === undefined || value === null) return []
+  if (typeof value === 'object' && Object.keys(value).length === 0) return []
+
+  return [value]
+}
 
 function toText(value: unknown) {
   return typeof value === 'object' && value !== null ? JSON.stringify(value) : String(value)

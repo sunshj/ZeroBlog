@@ -18,7 +18,8 @@ definePageMeta({
   menu: {
     label: '项目',
     order: 3,
-    icon: 'lucide:code-xml'
+    icon: 'lucide:code-xml',
+    page: '/projects'
   },
   layout: 'dashboard'
 })

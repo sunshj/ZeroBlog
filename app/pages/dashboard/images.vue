@@ -120,7 +120,7 @@ import type { RepoFile, RepoWriteResult } from '#shared/repo'
 definePageMeta({
   menu: {
     label: '图床',
-    order: 6,
+    order: 7,
     icon: 'lucide:image-up'
   },
   layout: 'dashboard'

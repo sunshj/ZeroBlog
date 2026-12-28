@@ -6,9 +6,19 @@
 </template>
 
 <script lang="ts" setup>
+import { previewDataSourcesKey, type PreviewDataSources } from '~/composables/preview-data'
+
 const props = defineProps<{
   content?: string
+  dataSources?: PreviewDataSources
 }>()
+
+if (props.dataSources) {
+  provide(
+    previewDataSourcesKey,
+    computed(() => props.dataSources ?? {})
+  )
+}
 
 const doc = ref<Record<string, unknown> | null>(null)
 

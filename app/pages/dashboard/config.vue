@@ -6,7 +6,7 @@
 definePageMeta({
   menu: {
     label: '配置',
-    order: 5,
+    order: 6,
     icon: 'lucide:settings'
   },
   layout: 'dashboard'

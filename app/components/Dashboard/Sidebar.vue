@@ -73,10 +73,19 @@ const router = useRouter()
 
 const { user, clear, fetch, loggedIn } = useUserSession()
 
+const { data: pages } = await useAsyncData('dashboard-pages', () => queryCollection('pages').select('path').all())
+
+const pagePaths = computed(() => new Set(pages.value?.map(page => page.path)))
+
 const menus = computed(() =>
   router
     .getRoutes()
     .filter(r => r.meta.layout === 'dashboard' && r.meta.menu)
+    .filter(r => {
+      const page = r.meta.menu?.page
+
+      return !page || pagePaths.value.has(page)
+    })
     .sort((a, b) => (a.meta?.menu?.order ?? 0) - (b.meta.menu?.order ?? 0))
 )
 

@@ -4,6 +4,7 @@ declare module 'vue-router' {
       icon: string
       label: string
       order: number
+      page?: string
     }
   }
 }

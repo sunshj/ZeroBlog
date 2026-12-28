@@ -4,24 +4,25 @@
       <div v-if="loading" class="h-full w-full flex-center">
         <Icon name="lucide:loader-circle" :size="20" class="animate-spin text-gray-400" />
       </div>
-      <div v-else class="flex flex-col gap-6">
-        <div class="grid gap-4 md:grid-cols-2">
-          <FriendCard v-for="friend in parseFriends(contents[dataPath] ?? '')" :key="friend.name" v-bind="friend" />
-        </div>
-        <DashboardMarkdownPreview :content="contents[pagePath] ?? ''" />
-      </div>
+      <DashboardMarkdownPreview
+        v-else
+        :content="contents[pagePath] ?? ''"
+        :data-sources="previewDataSources(contents[dataPath] ?? '')"
+      />
     </template>
   </DashboardContentPageEditor>
 </template>
 
 <script lang="ts" setup>
 import { parseFrontMatter } from 'remark-mdc'
+import type { PreviewDataSources } from '~/composables/preview-data'
 
 definePageMeta({
   menu: {
     label: '友链',
     order: 4,
-    icon: 'lucide:link'
+    icon: 'lucide:link',
+    page: '/friends'
   },
   layout: 'dashboard'
 })
@@ -48,20 +49,15 @@ comment: true
   }
 ]
 
-type Friend = {
-  name: string
-  link: string
-  avatar: string
-  description: string
-}
-
-function parseFriends(content: string): Friend[] {
-  if (!content) return []
+function previewDataSources(content: string): PreviewDataSources {
+  if (!content) return {}
 
   try {
-    return (parseFrontMatter(`---\n${content}\n---`).data.friends as Friend[]) ?? []
+    const { data } = parseFrontMatter(`---\n${content}\n---`)
+
+    return data ? { friends: data as Record<string, unknown> } : {}
   } catch {
-    return []
+    return {}
   }
 }
 </script>
